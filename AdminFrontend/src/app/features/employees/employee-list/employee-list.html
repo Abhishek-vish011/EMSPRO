@@ -1,0 +1,104 @@
+
+<div class="overflow-x-auto rounded-xl border border-gray-200">
+
+  @if (isLoading) {
+    <!-- Loading State -->
+    <div class="flex flex-col items-center justify-center py-12">
+      <div class="h-10 w-10 animate-spin rounded-full border-4 border-[#DCE7DC] border-t-[#173F35]">
+      </div>
+
+      <p class="mt-4 text-sm font-medium text-[#173F35]">
+        Loading employees...
+      </p>
+
+      <p class="mt-1 text-xs text-gray-500">
+        Please wait while we fetch employee records.
+      </p>
+    </div>
+  }
+
+  @else if (errorMessage) {
+    <!-- Error State -->
+    <div class="m-4 rounded-lg bg-red-50 p-4 text-red-600">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @else {
+    <!-- Employee Table -->
+    <table class="w-full text-left">
+
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-4">ID</th>
+          <th class="p-4">Full Name</th>
+          <th class="p-4">Email</th>
+          <th class="p-4">Phone</th>
+          <th class="p-4">Department</th>
+          <th class="p-4">Designation</th>
+          <th class="p-4">Salary</th>
+          <th class="p-4">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (employee of employees; track employee.id) {
+
+          <!-- Clicking anywhere on the row opens employee details -->
+          <tr
+            (click)="viewEmployee(employee.id)"
+            class="cursor-pointer border-t border-gray-200 transition hover:bg-gray-50"
+          >
+
+            <td class="p-4">{{ employee.id }}</td>
+            <td class="p-4">{{ employee.fullName }}</td>
+            <td class="p-4">{{ employee.email }}</td>
+            <td class="p-4">{{ employee.phone }}</td>
+            <td class="p-4">{{ employee.department }}</td>
+            <td class="p-4">{{ employee.designation }}</td>
+            <td class="p-4">{{ employee.salary }}</td>
+
+            <!-- Action Buttons -->
+            <td class="p-4">
+              <div class="flex items-center gap-2">
+
+                <!-- Edit Button: Prevent parent row click -->
+                <button
+                  type="button"
+                  (click)="$event.stopPropagation()"
+                  [routerLink]="['/employees/edit', employee.id]"
+                  class="rounded-lg bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 transition hover:bg-blue-100"
+                >
+                  Edit
+                </button>
+
+                <!-- Delete Button: Prevent parent row click -->
+                <button
+                  type="button"
+                  (click)="$event.stopPropagation(); deleteEmployee(employee.id)"
+                  class="rounded-lg bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 transition hover:bg-red-100"
+                >
+                  Delete
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+        }
+
+        @empty {
+          <tr>
+            <td colspan="8" class="p-6 text-center text-gray-500">
+              No employees found.
+            </td>
+          </tr>
+        }
+
+      </tbody>
+
+    </table>
+  }
+
+</div>

@@ -1,0 +1,62 @@
+
+<aside class="min-h-[calc(100vh-64px)] w-64 shrink-0 border-r border-gray-200 bg-white">
+
+  <!-- Sidebar Header -->
+  <div class="border-b border-gray-200 px-6 py-5">
+    <h2 class="text-lg font-bold text-[#173F35]">
+      Management
+    </h2>
+    <p class="mt-1 text-xs text-gray-500">
+      Manage your organization
+    </p>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="flex flex-col gap-2 p-4">
+
+    <p class="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+      Main Menu
+    </p>
+
+    <!-- Dashboard -->
+    <a
+      routerLink="/dashboard"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="sidebar-link"
+    >
+      <span class="text-lg">🏠</span>
+      <span>Dashboard</span>
+    </a>
+
+    <!-- Employee List -->
+    <a
+      routerLink="/employees"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="sidebar-link"
+    >
+      <span class="text-lg">👥</span>
+      <span>Employees</span>
+    </a>
+
+    <!-- Add Employee -->
+    <a
+      routerLink="/employees/add"
+      routerLinkActive="active-link"
+      class="sidebar-link"
+    >
+      <span class="text-lg">➕</span>
+      <span>Add Employee</span>
+    </a>
+
+  </nav>
+
+  <!-- Sidebar Footer -->
+  <div class="mt-8 border-t border-gray-200 p-4">
+    <p class="px-3 text-xs text-gray-400">
+      Employee Management System
+    </p>
+  </div>
+
+</aside>

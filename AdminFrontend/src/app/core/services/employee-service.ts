@@ -1,0 +1,48 @@
+
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+
+import { Employee } from '../models/employee.model';
+import { environment } from '../../../environments/environment.development';
+
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EmployeeService {
+
+  // Inject HttpClient
+  private http = inject(HttpClient);
+
+  // Employee API base URL
+  private apiUrl = `${environment.apiUrl}/Employee`;
+
+  // Fetch all employees
+  getAllEmployees(): Observable<Employee[]> {
+    return this.http.get<Employee[]>(this.apiUrl);
+  }
+
+  // Add a new employee
+  addEmployee(employee: Omit<Employee, 'id'>): Observable<Employee> {
+    return this.http.post<Employee>(this.apiUrl, employee);
+  }
+
+  // Fetch employee by ID
+getEmployeeById(id: number): Observable<Employee> {
+  return this.http.get<Employee>(`${this.apiUrl}/${id}`);
+}
+
+// Update existing employee
+updateEmployee(
+  id: number,
+  employee: Omit<Employee, 'id'>
+): Observable<Employee> {
+  return this.http.put<Employee>(`${this.apiUrl}/${id}`, employee);
+}
+
+deleteEmployee(id: number): Observable<void> {
+  return this.http.delete<void>(`${this.apiUrl}/${id}`);
+}
+
+}

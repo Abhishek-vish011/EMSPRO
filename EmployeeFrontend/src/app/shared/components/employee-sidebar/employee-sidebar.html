@@ -1,0 +1,68 @@
+
+<aside class="flex h-full w-64 flex-col bg-[#173F35] text-white shadow-lg">
+
+  <!-- Sidebar Header -->
+  <div class="border-b border-white/10 px-6 py-5">
+    <h2 class="text-lg font-bold tracking-wide">Employee Menu</h2>
+    <p class="mt-1 text-xs text-[#D6B98C]">Manage your workspace</p>
+  </div>
+
+  <!-- Navigation Links -->
+  <nav class="flex-1 space-y-2 p-4">
+
+    <!-- Dashboard -->
+    <a
+      routerLink="/dashboard"
+      routerLinkActive="bg-[#D6B98C] text-[#173F35]"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition hover:bg-white/10">
+      <span>▣</span>
+      Dashboard
+    </a>
+
+    <!-- My Profile -->
+    <a
+      routerLink="/profile"
+      routerLinkActive="bg-[#D6B98C] text-[#173F35]"
+      class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition hover:bg-white/10">
+      <span>♙</span>
+      My Profile
+    </a>
+
+    <!-- My Tasks -->
+    <a
+      routerLink="/tasks"
+      routerLinkActive="bg-[#D6B98C] text-[#173F35]"
+      class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition hover:bg-white/10">
+      <span>▤</span>
+      My Tasks
+    </a>
+
+    <!-- Attendance -->
+    <a
+      routerLink="/attendance"
+      routerLinkActive="bg-[#D6B98C] text-[#173F35]"
+      class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition hover:bg-white/10">
+      <span>◷</span>
+      Attendance
+    </a>
+
+    <!-- Settings -->
+    <a
+      routerLink="/settings"
+      routerLinkActive="bg-[#D6B98C] text-[#173F35]"
+      class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition hover:bg-white/10">
+      <span>⚙</span>
+      Settings
+    </a>
+
+  </nav>
+
+  <!-- Sidebar Footer -->
+  <div class="border-t border-white/10 p-4">
+    <p class="text-center text-xs text-gray-300">
+      EMPRO Employee Portal
+    </p>
+  </div>
+
+</aside>

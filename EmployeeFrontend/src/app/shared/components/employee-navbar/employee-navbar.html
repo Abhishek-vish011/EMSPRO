@@ -1,0 +1,57 @@
+
+<nav class="flex items-center justify-between bg-[#173F35] px-6 py-4 text-white shadow-md">
+
+  <!-- Left Section -->
+  <div class="flex items-center gap-4">
+
+    <!-- Sidebar Toggle Button -->
+    <button
+      (click)="onToggleSidebar()"
+      class="rounded-lg p-2 transition hover:bg-white/10"
+      aria-label="Toggle Sidebar">
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2">
+
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M4 6h16M4 12h16M4 18h16" />
+
+      </svg>
+    </button>
+
+    <!-- Logo / Branding -->
+    <div>
+      <h1 class="text-xl font-bold tracking-wide">
+        EMPRO
+      </h1>
+
+      <p class="text-xs text-[#D6B98C]">
+        Employee Portal
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Right Section -->
+  <div class="flex items-center gap-4">
+
+    <span class="hidden text-sm sm:block">
+      Employee Dashboard
+    </span>
+
+    <button
+      (click)="logout()"
+      class="rounded-lg bg-[#D6B98C] px-4 py-2 font-semibold text-[#173F35] transition hover:bg-white">
+      Logout
+    </button>
+
+  </div>
+
+</nav>

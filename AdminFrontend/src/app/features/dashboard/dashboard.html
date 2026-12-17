@@ -1,0 +1,172 @@
+
+<div class="min-h-screen bg-[#F4F1EA] p-4">
+
+  <!-- Dashboard Header -->
+  <div class="mb-8 flex items-center justify-between">
+
+    <div>
+      <h1 class="text-3xl font-bold text-[#173F35]">
+        Admin Dashboard
+      </h1>
+
+      <p class="mt-2 text-gray-600">
+        Manage your employee records
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Dashboard Statistics -->
+  <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+    <!-- Total Employees Card -->
+    <div class="rounded-xl bg-white p-6 shadow-sm">
+
+      <p class="text-sm font-medium text-gray-500">
+        Total Employees
+      </p>
+
+      @if (isLoading) {
+        <div class="mt-3 h-9 w-20 animate-pulse rounded bg-gray-200"></div>
+      }
+      @else {
+        <h2 class="mt-2 text-3xl font-bold text-[#173F35]">
+          {{ totalEmployees }}
+        </h2>
+      }
+
+      <p class="mt-2 text-sm text-gray-500">
+        Employees registered in the system
+      </p>
+
+    </div>
+
+    <!-- Total Departments Card -->
+    <div class="rounded-xl bg-white p-6 shadow-sm">
+
+      <p class="text-sm font-medium text-gray-500">
+        Total Departments
+      </p>
+
+      @if (isLoading) {
+        <div class="mt-3 h-9 w-20 animate-pulse rounded bg-gray-200"></div>
+      }
+      @else {
+        <h2 class="mt-2 text-3xl font-bold text-[#173F35]">
+          {{ totalDepartments }}
+        </h2>
+      }
+
+      <p class="mt-2 text-sm text-gray-500">
+        Departments with registered employees
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Dashboard Error Message -->
+  @if (errorMessage) {
+    <div class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Department-wise Employee Statistics -->
+  <div class="mb-8 rounded-xl bg-white p-6 shadow-sm">
+
+    <h2 class="mb-5 text-xl font-semibold text-[#173F35]">
+      Department-wise Employees
+    </h2>
+
+    @if (isLoading) {
+
+      <p class="text-sm text-gray-500">
+        Loading department statistics...
+      </p>
+
+    }
+
+    @else if (departmentStats.length > 0) {
+
+      <div class="space-y-5">
+
+        @for (department of departmentStats; track department.name) {
+
+          <div>
+
+            <!-- Department Name and Employee Count -->
+            <div class="mb-2 flex items-center justify-between">
+
+              <span class="font-medium text-gray-700">
+                {{ department.name }}
+              </span>
+
+              <span class="text-sm font-semibold text-[#173F35]">
+                {{ department.count }} Employees
+              </span>
+
+            </div>
+
+            <!-- Department Employee Progress Bar -->
+            <div class="h-2.5 overflow-hidden rounded-full bg-gray-100">
+
+              <div
+                class="h-full rounded-full bg-[#173F35] transition-all duration-500"
+                [style.width.%]="totalEmployees > 0 ? (department.count / totalEmployees) * 100 : 0"
+              ></div>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+    @else {
+
+      <p class="text-sm text-gray-500">
+        No department data available.
+      </p>
+
+    }
+
+  </div>
+
+  <!-- Dashboard Navigation -->
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+    <!-- Employee List -->
+    <a
+      routerLink="/employees"
+      class="rounded-xl bg-white p-6 shadow-sm transition hover:shadow-md"
+    >
+      <h2 class="text-xl font-semibold text-[#173F35]">
+        Employee List
+      </h2>
+
+      <p class="mt-2 text-gray-600">
+        View and manage all employees.
+      </p>
+    </a>
+
+    <!-- Add Employee -->
+    <a
+      routerLink="/employees/add"
+      class="rounded-xl bg-white p-6 shadow-sm transition hover:shadow-md"
+    >
+      <h2 class="text-xl font-semibold text-[#173F35]">
+        Add Employee
+      </h2>
+
+      <p class="mt-2 text-gray-600">
+        Add a new employee to the system.
+      </p>
+    </a>
+
+  </div>
+
+</div>

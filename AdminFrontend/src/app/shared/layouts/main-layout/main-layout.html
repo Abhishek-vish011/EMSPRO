@@ -1,0 +1,23 @@
+
+<div class="flex h-screen flex-col overflow-hidden bg-[#F4F1EA]">
+
+  <!-- Fixed Navbar -->
+  <header class="z-50 shrink-0">
+    <app-navbar></app-navbar>
+  </header>
+
+  <div class="flex min-h-0 flex-1 overflow-hidden">
+
+    <!-- Fixed Sidebar -->
+    <aside class="h-full shrink-0">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <!-- Only Main Content Scrolls -->
+    <main class="min-w-0 flex-1 overflow-y-auto p-6">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>

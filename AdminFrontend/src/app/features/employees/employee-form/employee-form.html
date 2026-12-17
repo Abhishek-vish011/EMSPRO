@@ -1,0 +1,217 @@
+
+<div class="mx-auto max-w-3xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+
+  <!-- Form Header -->
+  <div class="mb-6">
+    <h2 class="text-2xl font-semibold text-gray-800">
+      {{ isEditMode ? 'Edit Employee' : 'Add New Employee' }}
+    </h2>
+
+    <p class="mt-1 text-sm text-gray-500">
+      {{ isEditMode ? 'Update employee information below.' : 'Enter employee information below.' }}
+    </p>
+  </div>
+
+  <form
+    #employeeForm="ngForm"
+    (ngSubmit)="onSubmit()"
+    class="grid grid-cols-1 gap-5 md:grid-cols-2"
+  >
+
+    <!-- Full Name -->
+    <div>
+      <label class="mb-2 block text-sm font-medium text-gray-700">
+        Full Name
+      </label>
+
+      <input
+        type="text"
+        name="fullName"
+        [(ngModel)]="employee.fullName"
+        #fullName="ngModel"
+        required
+        minlength="3"
+        placeholder="Enter full name"
+        class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#173F35]"
+      />
+
+      @if (fullName.invalid && (fullName.touched || employeeForm.submitted)) {
+        <p class="mt-1 text-sm text-red-600">
+          @if (fullName.errors?.['required']) {
+            Full name is required.
+          } @else if (fullName.errors?.['minlength']) {
+            Minimum 3 characters required.
+          }
+        </p>
+      }
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label class="mb-2 block text-sm font-medium text-gray-700">
+        Email
+      </label>
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="employee.email"
+        #email="ngModel"
+        required
+        email
+        placeholder="Enter email address"
+        class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#173F35]"
+      />
+
+      @if (email.invalid && (email.touched || employeeForm.submitted)) {
+        <p class="mt-1 text-sm text-red-600">
+          @if (email.errors?.['required']) {
+            Email is required.
+          } @else if (email.errors?.['email']) {
+            Enter a valid email address.
+          }
+        </p>
+      }
+    </div>
+
+    <!-- Phone -->
+    <div>
+      <label class="mb-2 block text-sm font-medium text-gray-700">
+        Phone
+      </label>
+
+      <input
+        type="tel"
+        name="phone"
+        [(ngModel)]="employee.phone"
+        #phone="ngModel"
+        required
+        pattern="[0-9]{10}"
+        placeholder="Enter 10-digit phone number"
+        class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#173F35]"
+      />
+
+      @if (phone.invalid && (phone.touched || employeeForm.submitted)) {
+        <p class="mt-1 text-sm text-red-600">
+          @if (phone.errors?.['required']) {
+            Phone number is required.
+          } @else if (phone.errors?.['pattern']) {
+            Enter a valid 10-digit phone number.
+          }
+        </p>
+      }
+    </div>
+
+    <!-- Department -->
+    <div>
+      <label class="mb-2 block text-sm font-medium text-gray-700">
+        Department
+      </label>
+
+      <select
+        name="department"
+        [(ngModel)]="employee.department"
+        #department="ngModel"
+        required
+        class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#173F35]"
+      >
+        <option value="" disabled>Select Department</option>
+
+        @for (item of departments; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+
+      @if (department.invalid && (department.touched || employeeForm.submitted)) {
+        <p class="mt-1 text-sm text-red-600">
+          Please select a department.
+        </p>
+      }
+    </div>
+
+    <!-- Designation -->
+    <div>
+      <label class="mb-2 block text-sm font-medium text-gray-700">
+        Designation
+      </label>
+
+      <select
+        name="designation"
+        [(ngModel)]="employee.designation"
+        #designation="ngModel"
+        required
+        class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#173F35]"
+      >
+        <option value="" disabled>Select Designation</option>
+
+        @for (item of designations; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+
+      @if (designation.invalid && (designation.touched || employeeForm.submitted)) {
+        <p class="mt-1 text-sm text-red-600">
+          Please select a designation.
+        </p>
+      }
+    </div>
+
+    <!-- Salary -->
+    <div>
+      <label class="mb-2 block text-sm font-medium text-gray-700">
+        Salary
+      </label>
+
+      <input
+        type="number"
+        name="salary"
+        [(ngModel)]="employee.salary"
+        #salary="ngModel"
+        required
+        min="1"
+        placeholder="Enter salary"
+        class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#173F35]"
+      />
+
+      @if (salary.invalid && (salary.touched || employeeForm.submitted)) {
+        <p class="mt-1 text-sm text-red-600">
+          @if (salary.errors?.['required']) {
+            Salary is required.
+          } @else if (salary.errors?.['min']) {
+            Salary must be greater than zero.
+          }
+        </p>
+      }
+    </div>
+
+    <!-- Success Message -->
+    @if (successMessage) {
+      <div class="rounded-lg bg-green-50 p-3 text-sm text-green-700 md:col-span-2">
+        {{ successMessage }}
+      </div>
+    }
+
+    <!-- Error Message -->
+    @if (errorMessage) {
+      <div class="rounded-lg bg-red-50 p-3 text-sm text-red-700 md:col-span-2">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <!-- Submit Button -->
+    <div class="flex justify-end md:col-span-2">
+      <button
+        type="submit"
+        [disabled]="employeeForm.invalid || isSubmitting"
+        class="rounded-lg bg-[#173F35] px-6 py-3 font-medium text-white transition hover:bg-[#245747] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        @if (isSubmitting) {
+          {{ isEditMode ? 'Updating...' : 'Saving...' }}
+        } @else {
+          {{ isEditMode ? 'Update Employee' : 'Save Employee' }}
+        }
+      </button>
+    </div>
+
+  </form>
+</div>

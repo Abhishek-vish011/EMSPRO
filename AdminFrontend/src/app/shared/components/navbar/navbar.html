@@ -1,0 +1,89 @@
+
+<nav class="bg-[#173F35] text-white shadow-lg">
+
+  <div class="mx-auto flex max-w-full items-center justify-between px-8 py-4">
+
+    <!-- Application Logo -->
+    <a
+      routerLink="/dashboard"
+      class="text-2xl font-extrabold tracking-wide text-[#F4F1EA] transition hover:text-[#D6B98C]"
+    >
+      EMS<span class="text-[#D6B98C]">PRO!</span>
+    </a>
+
+    <!-- Navigation Links -->
+    <div class="flex items-center gap-8">
+
+      <!-- Dashboard -->
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="text-[#D6B98C] border-b-2 border-[#D6B98C]"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="border-b-2 border-transparent pb-1 text-sm font-semibold text-[#F4F1EA] transition hover:text-[#D6B98C]"
+      >
+        Dashboard
+      </a>
+
+      <!-- Employees -->
+      <a
+        routerLink="/employees"
+        routerLinkActive="text-[#D6B98C] border-b-2 border-[#D6B98C]"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="border-b-2 border-transparent pb-1 text-sm font-semibold text-[#F4F1EA] transition hover:text-[#D6B98C]"
+      >
+        Employees
+      </a>
+
+      <!-- Add Employee -->
+      <a
+        routerLink="/employees/add"
+        routerLinkActive="text-[#D6B98C] border-b-2 border-[#D6B98C]"
+        class="border-b-2 border-transparent pb-1 text-sm font-semibold text-[#F4F1EA] transition hover:text-[#D6B98C]"
+      >
+        Add Employee
+      </a>
+
+    </div>
+
+    <!-- Admin Profile and Logout -->
+    <div class="flex items-center gap-4">
+
+      <!-- Dynamic Admin Profile -->
+      <div class="flex items-center gap-3 rounded-lg border border-white/20 bg-white/10 px-3 py-2">
+
+        <!-- Profile Avatar -->
+        <div
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-[#D6B98C] text-lg font-bold text-[#173F35]"
+        >
+          {{ userInitial }}
+        </div>
+
+        <!-- Admin Information -->
+        <div class="flex flex-col">
+
+          <span class="text-sm font-semibold text-[#F4F1EA]">
+            {{ userName }}
+          </span>
+
+          <span class="text-xs text-[#D6B98C]">
+            {{ user?.email }}
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- Logout Button -->
+      <button
+        type="button"
+        (click)="logout()"
+        class="rounded-lg border border-[#D6B98C] bg-[#D6B98C] px-5 py-2.5 text-sm font-bold text-[#173F35] transition hover:border-[#C5A977] hover:bg-[#C5A977]"
+      >
+        Logout
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>

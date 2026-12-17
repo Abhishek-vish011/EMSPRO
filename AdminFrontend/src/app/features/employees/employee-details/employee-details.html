@@ -1,0 +1,139 @@
+
+<div class="mx-auto max-w-4xl p-6">
+
+  <!-- Page Header -->
+  <div class="mb-6 flex items-center justify-between">
+
+    <div>
+      <h2 class="text-2xl font-bold text-gray-800">
+        Employee Details
+      </h2>
+
+      <p class="mt-1 text-sm text-gray-500">
+        View complete employee information.
+      </p>
+    </div>
+
+    <!-- Back to Employee List -->
+    <a
+      routerLink="/employees"
+      class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+    >
+      Back to List
+    </a>
+
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading) {
+    <div class="flex flex-col items-center justify-center rounded-xl bg-white py-12 shadow-sm">
+
+      <div class="h-10 w-10 animate-spin rounded-full border-4 border-[#DCE7DC] border-t-[#173F35]"></div>
+
+      <p class="mt-4 text-sm text-gray-500">
+        Loading employee details...
+      </p>
+
+    </div>
+  }
+
+  <!-- Error State -->
+  @else if (errorMessage) {
+    <div class="rounded-xl border border-red-200 bg-red-50 p-5 text-center">
+
+      <p class="font-medium text-red-700">
+        {{ errorMessage }}
+      </p>
+
+    </div>
+  }
+
+  <!-- Employee Details -->
+  @else if (employee) {
+
+    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+
+      <!-- Employee Header -->
+      <div class="border-b border-gray-200 bg-gray-50 p-6">
+
+        <h3 class="text-xl font-semibold text-gray-800">
+          {{ employee.fullName }}
+        </h3>
+
+        <p class="mt-1 text-sm text-gray-500">
+          {{ employee.designation }}
+        </p>
+
+      </div>
+
+      <!-- Employee Information -->
+      <div class="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2">
+
+        <div>
+          <p class="text-sm text-gray-500">Employee ID</p>
+          <p class="mt-1 font-medium text-gray-800">
+            {{ employee.id }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Full Name</p>
+          <p class="mt-1 font-medium text-gray-800">
+            {{ employee.fullName }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Email Address</p>
+          <p class="mt-1 font-medium text-gray-800">
+            {{ employee.email }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Phone Number</p>
+          <p class="mt-1 font-medium text-gray-800">
+            {{ employee.phone }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Department</p>
+          <p class="mt-1 font-medium text-gray-800">
+            {{ employee.department }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Designation</p>
+          <p class="mt-1 font-medium text-gray-800">
+            {{ employee.designation }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm text-gray-500">Salary</p>
+          <p class="mt-1 font-medium text-gray-800">
+            {{ employee.salary | currency:'INR':'symbol':'1.0-2' }}
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="flex justify-end border-t border-gray-200 p-5">
+
+        <a
+          [routerLink]="['/employees/edit', employee.id]"
+          class="rounded-lg bg-[#173F35] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#245747]"
+        >
+          Edit Employee
+        </a>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
