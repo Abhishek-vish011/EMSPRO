@@ -24,6 +24,12 @@ export const routes: Routes = [
     path: 'register',
     component: Register
   },
+  {
+    path: 'activate-account',
+    loadComponent: () =>
+      import('./features/auth/activate/activate')
+        .then(m => m.Activate)
+  },
 
   // Protected Employee Routes
   {

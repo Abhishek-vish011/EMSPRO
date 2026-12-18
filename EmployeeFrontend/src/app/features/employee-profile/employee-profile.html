@@ -1,1 +1,34 @@
-<p>employee-profile works!</p>
+<section class="mx-auto max-w-4xl">
+  <header class="mb-6">
+    <h1 class="text-2xl font-bold text-[#173F35]">My Profile</h1>
+    <p class="mt-1 text-sm text-gray-600">View your employee details assigned by the Admin.</p>
+  </header>
+
+  @if (isLoading()) {
+    <div class="flex flex-col items-center rounded-xl bg-white py-12 shadow-sm">
+      <div class="h-10 w-10 animate-spin rounded-full border-4 border-[#DCE7DC] border-t-[#173F35]"></div>
+      <p class="mt-4 text-sm text-[#173F35]">Loading your profile...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="rounded-xl border border-red-200 bg-red-50 p-5 text-red-700">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" (click)="loadProfile()" class="mt-2 font-semibold underline">Try again</button>
+    </div>
+  } @else if (profile(); as emp) {
+    <article class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <header class="border-b border-gray-200 bg-[#DCE7DC]/60 p-6">
+        <h2 class="text-xl font-semibold text-[#173F35]">{{ emp.fullName }}</h2>
+        <p class="mt-1 text-sm text-gray-600">{{ emp.designation }}</p>
+      </header>
+      <dl class="grid gap-6 p-6 sm:grid-cols-2">
+        <div><dt class="text-sm text-gray-500">Employee ID</dt><dd class="mt-1 font-medium text-gray-800">{{ emp.id }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Full Name</dt><dd class="mt-1 font-medium text-gray-800">{{ emp.fullName }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Email</dt><dd class="mt-1 font-medium text-gray-800">{{ emp.email }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Phone</dt><dd class="mt-1 font-medium text-gray-800">{{ emp.phone }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Department</dt><dd class="mt-1 font-medium text-gray-800">{{ emp.department }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Designation</dt><dd class="mt-1 font-medium text-gray-800">{{ emp.designation }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Salary</dt><dd class="mt-1 font-medium text-gray-800">{{ emp.salary | currency:'INR':'symbol':'1.0-2' }}</dd></div>
+      </dl>
+    </article>
+  }
+</section>

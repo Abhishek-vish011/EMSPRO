@@ -118,6 +118,23 @@
           </p>
         </div>
 
+        <div>
+          <p class="text-sm text-gray-500">Activation Status</p>
+          <p class="mt-1">
+            <span
+              class="inline-block rounded-full px-3 py-1 text-xs font-semibold"
+              [class.bg-amber-100]="activationStatus === 'Pending Activation'"
+              [class.text-amber-800]="activationStatus === 'Pending Activation'"
+              [class.bg-green-100]="activationStatus === 'Activated'"
+              [class.text-green-800]="activationStatus === 'Activated'"
+              [class.bg-gray-100]="activationStatus === 'Unknown'"
+              [class.text-gray-700]="activationStatus === 'Unknown'"
+            >
+              {{ activationStatus }}
+            </span>
+          </p>
+        </div>
+
       </div>
 
       <!-- Footer Actions -->

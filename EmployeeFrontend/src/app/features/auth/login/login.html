@@ -39,6 +39,12 @@
         </p>
       </div>
 
+      @if (errorMessage()) {
+        <p class="mb-4 rounded-lg bg-red-50 p-3 text-xs text-red-700" role="alert">
+          {{ errorMessage() }}
+        </p>
+      }
+
       <form #loginForm="ngForm"
             (ngSubmit)="onLogin(loginForm)"
             class="space-y-4">
@@ -130,10 +136,10 @@
         <!-- Login Button -->
         <button
           type="submit"
-          [disabled]="loginForm.invalid"
+          [disabled]="loginForm.invalid || isSubmitting()"
           class="w-full bg-[#173F35] hover:bg-[#245749] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 rounded-xl shadow-md shadow-[#173F35]/15 transition active:scale-[0.98]"
         >
-          Sign In
+          {{ isSubmitting() ? 'Signing in...' : 'Sign In' }}
         </button>
 
       </form>
@@ -155,6 +161,12 @@
             Create Account
           </a>
         </p>
+      </div>
+
+      <div class="mt-4 text-center">
+        <a routerLink="/activate-account" class="text-sm font-semibold text-[#173F35] hover:underline">
+          Activate an Admin-created account
+        </a>
       </div>
 
     </div>

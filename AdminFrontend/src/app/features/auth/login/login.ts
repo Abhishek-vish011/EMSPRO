@@ -1,10 +1,12 @@
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
 
 import { AuthServices } from '../../../core/services/auth-services';
 import { NotificationService } from '../../../core/services/notification';
+import { extractApiErrorMessage } from '../../../core/utils/http-error.util';
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -22,20 +24,24 @@ export class Login {
   email: string = '';
   password: string = '';
   showPassword = false;
+  readonly isSubmitting = signal(false);
 
   // Login functionality
   onLogin(form: NgForm): void {
 
-    if (form.invalid) {
+    if (form.invalid || this.isSubmitting()) {
       return;
     }
 
+    this.isSubmitting.set(true);
     const loginData = {
       email: this.email.trim(),
       password: this.password,
     };
 
-    this.authService.login(loginData).subscribe({
+    this.authService.login(loginData)
+      .pipe(finalize(() => this.isSubmitting.set(false)))
+      .subscribe({
 
       next: (response) => {
 
@@ -44,10 +50,9 @@ export class Login {
         // Get logged-in user's role
         const role = response.user.role?.toLowerCase();
 
-        this.notification.success('Login successful!');
-
         // Keep this application restricted to administrator accounts.
         if (role === 'admin') {
+          this.notification.success('Login successful!');
           this.router.navigate(['/dashboard']);
         }
         else {
@@ -62,8 +67,7 @@ export class Login {
 
         console.error('Login failed:', error);
 
-        const message =
-          error.error?.message || 'Invalid email or password.';
+        const message = extractApiErrorMessage(error, 'Invalid email or password.');
 
         this.notification.error(message);
 

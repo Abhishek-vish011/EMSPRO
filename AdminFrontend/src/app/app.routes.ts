@@ -72,6 +72,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/employees/employee-details/employee-details')
             .then(m => m.EmployeeDetails)
+      },
+      {
+        path: 'employee-approvals',
+        loadComponent: () =>
+          import('./features/employee-approvals/employee-approvals')
+            .then(m => m.EmployeeApprovals)
       }
     ]
   },

@@ -17,6 +17,9 @@ export interface AuthUser {
   fullname?: string;
   email: string;
   role?: string;
+  isApproved?: boolean;
+  isActivated?: boolean;
+  status?: string;
 }
 
 // Login API response
@@ -30,6 +33,35 @@ export interface LoginResponse {
 export interface RegisterRequest {
   fullName: string;
   email: string;
+  phone: string;
+  password: string;
+  confirmPassword: string;
+}
+
+export interface RegisterResponse {
+  message?: string;
+}
+
+export interface ActivationEmailResponse {
+  message?: string;
+  resendAfterSeconds?: number;
+  cooldownSeconds?: number;
+  expiresInSeconds?: number;
+  expirySeconds?: number;
+  expiresInMinutes?: number;
+  expiryMinutes?: number;
+  expiresAt?: string;
+  otpExpiresAt?: string;
+}
+
+export interface ActivationOtpResponse {
+  message?: string;
+  activationToken?: string;
+  token?: string;
+}
+
+export interface ActivateAccountRequest {
+  activationToken: string;
   password: string;
   confirmPassword: string;
 }
@@ -99,11 +131,31 @@ export class AuthServices {
     sessionStorage.removeItem('user');
   }
 
-  // Register API
-  register(data: RegisterRequest): Observable<any> {
+  // Employee self-registration waits for admin approval before profile creation.
+  register(data: RegisterRequest): Observable<RegisterResponse | null> {
+    return this.http.post<RegisterResponse | null>(
+      `${this.apiUrl}/EmployeeRegistration/register`,
+      data
+    );
+  }
 
+  requestActivationOtp(email: string): Observable<ActivationEmailResponse | null> {
+    return this.http.post<ActivationEmailResponse | null>(
+      `${this.apiUrl}/EmployeeActivation/verify-email`,
+      { email }
+    );
+  }
+
+  verifyActivationOtp(email: string, otp: string): Observable<ActivationOtpResponse | null> {
+    return this.http.post<ActivationOtpResponse | null>(
+      `${this.apiUrl}/EmployeeActivation/verify-otp`,
+      { email, otp }
+    );
+  }
+
+  activateAccount(data: ActivateAccountRequest): Observable<unknown> {
     return this.http.post(
-      `${this.apiUrl}/Auth/register`,
+      `${this.apiUrl}/EmployeeActivation/activate-account`,
       data
     );
   }

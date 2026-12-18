@@ -7,6 +7,24 @@ import { environment } from '../../../environments/environment.development';
 
 import { Observable } from 'rxjs';
 
+export interface EmployeeRegistrationRequest {
+  id: number;
+  fullName: string;
+  email: string;
+  phone: string;
+  requestDate?: string;
+  requestedAt?: string;
+  createdAt?: string;
+  submittedAt?: string;
+  status?: string;
+}
+
+export interface EmployeeApprovalDetails {
+  department: string;
+  designation: string;
+  salary: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -44,5 +62,28 @@ updateEmployee(
 deleteEmployee(id: number): Observable<void> {
   return this.http.delete<void>(`${this.apiUrl}/${id}`);
 }
+
+  getPendingRegistrations(): Observable<EmployeeRegistrationRequest[]> {
+    return this.http.get<EmployeeRegistrationRequest[]>(
+      `${environment.apiUrl}/EmployeeRegistration/pending-requests`
+    );
+  }
+
+  approveRegistration(
+    id: number,
+    details: EmployeeApprovalDetails
+  ): Observable<unknown> {
+    return this.http.post(
+      `${environment.apiUrl}/EmployeeRegistration/approve/${id}`,
+      details
+    );
+  }
+
+  rejectRegistration(id: number): Observable<unknown> {
+    return this.http.post(
+      `${environment.apiUrl}/EmployeeRegistration/reject/${id}`,
+      {}
+    );
+  }
 
 }

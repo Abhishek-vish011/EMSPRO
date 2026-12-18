@@ -9,7 +9,8 @@ import {
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { EmployeeService } from '../../../core/services/employee-service';
-import { Employee } from '../../../core/models/employee.model';
+import { Employee, getEmployeeActivationStatus } from '../../../core/models/employee.model';
+import { extractApiErrorMessage } from '../../../core/utils/http-error.util';
 import { CurrencyPipe } from '@angular/common';
 
 @Component({
@@ -31,6 +32,10 @@ export class EmployeeDetails implements OnInit {
   // Controls loading and error states
   isLoading = false;
   errorMessage = '';
+
+  get activationStatus(): string {
+    return getEmployeeActivationStatus(this.employee);
+  }
 
   // Fetch employee details when component initializes
   ngOnInit(): void {
@@ -69,8 +74,7 @@ export class EmployeeDetails implements OnInit {
 
         console.error('Employee Details Error:', error);
 
-        this.errorMessage =
-          error.error?.message || 'Failed to load employee details.';
+        this.errorMessage = extractApiErrorMessage(error, 'Failed to load employee details.');
 
         this.isLoading = false;
 

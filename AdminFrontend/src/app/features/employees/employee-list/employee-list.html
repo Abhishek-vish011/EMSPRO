@@ -37,6 +37,7 @@
           <th class="p-4">Department</th>
           <th class="p-4">Designation</th>
           <th class="p-4">Salary</th>
+          <th class="p-4">Activation Status</th>
           <th class="p-4">Actions</th>
         </tr>
       </thead>
@@ -58,6 +59,19 @@
             <td class="p-4">{{ employee.department }}</td>
             <td class="p-4">{{ employee.designation }}</td>
             <td class="p-4">{{ employee.salary }}</td>
+            <td class="p-4">
+              <span
+                class="rounded-full px-3 py-1 text-xs font-semibold"
+                [class.bg-amber-100]="getActivationStatus(employee) === 'Pending Activation'"
+                [class.text-amber-800]="getActivationStatus(employee) === 'Pending Activation'"
+                [class.bg-green-100]="getActivationStatus(employee) === 'Activated'"
+                [class.text-green-800]="getActivationStatus(employee) === 'Activated'"
+                [class.bg-gray-100]="getActivationStatus(employee) === 'Unknown'"
+                [class.text-gray-700]="getActivationStatus(employee) === 'Unknown'"
+              >
+                {{ getActivationStatus(employee) }}
+              </span>
+            </td>
 
             <!-- Action Buttons -->
             <td class="p-4">
@@ -90,7 +104,7 @@
 
         @empty {
           <tr>
-            <td colspan="8" class="p-6 text-center text-gray-500">
+            <td colspan="9" class="p-6 text-center text-gray-500">
               No employees found.
             </td>
           </tr>

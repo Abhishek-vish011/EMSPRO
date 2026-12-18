@@ -10,8 +10,9 @@ import { finalize } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
 
 import { EmployeeService } from '../../../core/services/employee-service';
-import { Employee } from '../../../core/models/employee.model';
+import { Employee, getEmployeeActivationStatus } from '../../../core/models/employee.model';
 import { NotificationService } from '../../../core/services/notification';
+import { extractApiErrorMessage } from '../../../core/utils/http-error.util';
 
 @Component({
   selector: 'app-employee-list',
@@ -19,7 +20,7 @@ import { NotificationService } from '../../../core/services/notification';
   templateUrl: './employee-list.html',
   styleUrl: './employee-list.css'
 })
-export class EmployeeList {
+export class EmployeeList implements OnInit {
 
   private router = inject(Router);
 
@@ -80,8 +81,7 @@ export class EmployeeList {
 
           console.error('Employee API Error:', error);
 
-          this.errorMessage =
-            error.error?.message || 'Failed to load employees';
+          this.errorMessage = extractApiErrorMessage(error, 'Failed to load employees');
 
           // Show error notification
           this.notification.error(this.errorMessage);
@@ -124,8 +124,7 @@ export class EmployeeList {
 
         console.error('Delete Employee Error:', error);
 
-        this.errorMessage =
-          error.error?.message || 'Failed to delete employee.';
+        this.errorMessage = extractApiErrorMessage(error, 'Failed to delete employee.');
 
         // Show error notification
         this.notification.error(this.errorMessage);
@@ -140,5 +139,9 @@ export class EmployeeList {
   // Navigate to employee details
   viewEmployee(id: number): void {
     this.router.navigate(['/employees/details', id]);
+  }
+
+  getActivationStatus(employee: Employee): string {
+    return getEmployeeActivationStatus(employee);
   }
 }

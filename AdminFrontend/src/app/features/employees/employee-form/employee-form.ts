@@ -9,8 +9,13 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
+import {
+  EMPLOYEE_DEPARTMENTS,
+  EMPLOYEE_DESIGNATIONS
+} from '../../../core/models/employee.model';
 import { EmployeeService } from '../../../core/services/employee-service';
 import { NotificationService } from '../../../core/services/notification';
+import { extractApiErrorMessage } from '../../../core/utils/http-error.util';
 
 @Component({
   selector: 'app-employee-form',
@@ -42,23 +47,9 @@ export class EmployeeForm implements OnInit {
   };
 
   // Dropdown options
-  departments = [
-    'IT',
-    'HR',
-    'Finance',
-    'Marketing',
-    'Sales',
-    'Operations'
-  ];
+  departments = EMPLOYEE_DEPARTMENTS;
 
-  designations = [
-    'Software Developer',
-    'Frontend Developer',
-    'Backend Developer',
-    'UI/UX Designer',
-    'HR Manager',
-    'Team Lead'
-  ];
+  designations = EMPLOYEE_DESIGNATIONS;
 
   // Form status
   isSubmitting = false;
@@ -120,7 +111,11 @@ export class EmployeeForm implements OnInit {
     this.errorMessage = '';
 
     const employeeData = {
-      ...this.employee,
+      fullName: this.employee.fullName.trim(),
+      email: this.employee.email.trim(),
+      phone: this.employee.phone.trim(),
+      department: this.employee.department,
+      designation: this.employee.designation,
       salary: Number(this.employee.salary)
     };
 
@@ -154,8 +149,7 @@ export class EmployeeForm implements OnInit {
 
           console.error('Update Employee Error:', error);
 
-          this.errorMessage =
-            error.error?.message || 'Failed to update employee.';
+          this.errorMessage = extractApiErrorMessage(error, 'Failed to update employee.');
 
           this.notification.error(this.errorMessage);
 
@@ -195,8 +189,7 @@ export class EmployeeForm implements OnInit {
 
           console.error('Add Employee Error:', error);
 
-          this.errorMessage =
-            error.error?.message || 'Failed to add employee.';
+          this.errorMessage = extractApiErrorMessage(error, 'Failed to add employee.');
 
           this.notification.error(this.errorMessage);
 

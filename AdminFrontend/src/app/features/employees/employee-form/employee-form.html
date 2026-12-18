@@ -86,8 +86,8 @@
         [(ngModel)]="employee.phone"
         #phone="ngModel"
         required
-        pattern="[0-9]{10}"
-        placeholder="Enter 10-digit phone number"
+        pattern="(?=.*[0-9])[0-9+() -]{7,20}"
+        placeholder="Enter phone number"
         class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#173F35]"
       />
 
@@ -96,7 +96,7 @@
           @if (phone.errors?.['required']) {
             Phone number is required.
           } @else if (phone.errors?.['pattern']) {
-            Enter a valid 10-digit phone number.
+            Enter a valid phone number.
           }
         </p>
       }

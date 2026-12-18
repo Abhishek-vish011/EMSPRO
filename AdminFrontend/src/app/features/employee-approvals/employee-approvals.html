@@ -1,0 +1,151 @@
+<section class="space-y-5">
+  <header class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-[#173F35]">Employee Approval Requests</h1>
+      <p class="mt-1 text-sm text-gray-600">Review and process employee self-registration requests.</p>
+    </div>
+
+    <button
+      type="button"
+      (click)="loadRequests()"
+      [disabled]="isLoading()"
+      class="rounded-lg border border-[#D6B98C] bg-white px-4 py-2 text-sm font-medium text-[#173F35] transition hover:bg-[#F4F1EA] disabled:opacity-50"
+    >
+      {{ isLoading() ? 'Refreshing...' : 'Refresh' }}
+    </button>
+  </header>
+
+  @if (isLoading()) {
+    <div class="flex flex-col items-center rounded-xl bg-white py-12 shadow-sm">
+      <div class="h-10 w-10 animate-spin rounded-full border-4 border-[#DCE7DC] border-t-[#173F35]"></div>
+      <p class="mt-4 text-sm text-[#173F35]">Loading approval requests...</p>
+    </div>
+  } @else if (errorMessage() && requests().length === 0) {
+    <div class="rounded-xl border border-red-200 bg-red-50 p-5 text-red-700">
+      {{ errorMessage() }}
+      <button type="button" (click)="loadRequests()" class="ml-3 font-semibold underline">Try again</button>
+    </div>
+  } @else {
+    <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+      <table class="w-full min-w-[850px] text-left">
+        <thead class="bg-[#DCE7DC] text-sm text-[#173F35]">
+          <tr>
+            <th class="p-4">Full Name</th>
+            <th class="p-4">Email</th>
+            <th class="p-4">Phone</th>
+            <th class="p-4">Request Date</th>
+            <th class="p-4">Status</th>
+            <th class="p-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (request of requests(); track request.id) {
+            <tr class="border-t border-gray-100">
+              <td class="p-4 font-medium text-gray-800">{{ request.fullName }}</td>
+              <td class="p-4">{{ request.email }}</td>
+              <td class="p-4">{{ request.phone }}</td>
+              <td class="p-4">{{ requestDate(request) ? (requestDate(request) | date:'medium') : '—' }}</td>
+              <td class="p-4">
+                <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+                  {{ request.status || 'Pending' }}
+                </span>
+              </td>
+              <td class="p-4">
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" (click)="viewDetails(request)" class="rounded-lg border border-[#D6B98C] px-3 py-1.5 text-sm text-[#173F35] hover:bg-[#F4F1EA]">
+                    View Details
+                  </button>
+                  <button type="button" (click)="openApproval(request)" [disabled]="isSubmitting()" class="rounded-lg bg-[#173F35] px-3 py-1.5 text-sm text-white hover:bg-[#245747] disabled:opacity-50">
+                    Approve
+                  </button>
+                  <button type="button" (click)="reject(request)" [disabled]="isSubmitting()" class="rounded-lg bg-red-50 px-3 py-1.5 text-sm text-red-700 hover:bg-red-100 disabled:opacity-50">
+                    Reject
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="p-8 text-center text-gray-500">There are no pending approval requests.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+@if (isDetailsOpen() && selectedRequest(); as request) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="presentation" (click)="closeDialogs()">
+    <section class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl" role="dialog" aria-modal="true" aria-labelledby="request-details-title" (click)="$event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="request-details-title" class="text-xl font-semibold text-[#173F35]">Registration Details</h2>
+          <p class="mt-1 text-sm text-gray-500">Pending employee approval request</p>
+        </div>
+        <button type="button" (click)="closeDialogs()" aria-label="Close details" class="text-2xl text-gray-500">&times;</button>
+      </div>
+      <dl class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div><dt class="text-sm text-gray-500">Full Name</dt><dd class="font-medium">{{ request.fullName }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Email</dt><dd class="font-medium">{{ request.email }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Phone</dt><dd class="font-medium">{{ request.phone }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Request Date</dt><dd class="font-medium">{{ requestDate(request) ? (requestDate(request) | date:'medium') : '—' }}</dd></div>
+        <div><dt class="text-sm text-gray-500">Status</dt><dd class="font-medium">{{ request.status || 'Pending' }}</dd></div>
+      </dl>
+      <div class="mt-6 flex justify-end gap-3">
+        <button type="button" (click)="openApproval(request)" class="rounded-lg bg-[#173F35] px-4 py-2 text-sm font-medium text-white hover:bg-[#245747]">Approve</button>
+        <button type="button" (click)="closeDialogs()" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Close</button>
+      </div>
+    </section>
+  </div>
+}
+
+@if (isApprovalOpen() && selectedRequest(); as request) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="presentation" (click)="closeDialogs()">
+    <section class="w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl" role="dialog" aria-modal="true" aria-labelledby="approve-request-title" (click)="$event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="approve-request-title" class="text-xl font-semibold text-[#173F35]">Approve {{ request.fullName }}</h2>
+          <p class="mt-1 text-sm text-gray-500">Assign department, designation, and salary to create the employee profile.</p>
+        </div>
+        <button type="button" (click)="closeDialogs()" aria-label="Close approval form" class="text-2xl text-gray-500">&times;</button>
+      </div>
+
+      <form #approvalForm="ngForm" (ngSubmit)="approve(approvalForm)" class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="approval-department" class="mb-1.5 block text-sm font-medium text-gray-700">Department</label>
+          <select id="approval-department" name="department" [(ngModel)]="approvalDetails.department" #department="ngModel" required class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 focus:border-[#173F35]">
+            <option value="" disabled>Select department</option>
+            @for (item of departments; track item) { <option [value]="item">{{ item }}</option> }
+          </select>
+          @if (department.invalid && (department.touched || approvalForm.submitted)) {
+            <p class="mt-1 text-xs text-red-600">Department is required.</p>
+          }
+        </div>
+        <div>
+          <label for="approval-designation" class="mb-1.5 block text-sm font-medium text-gray-700">Designation</label>
+          <select id="approval-designation" name="designation" [(ngModel)]="approvalDetails.designation" #designation="ngModel" required class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 focus:border-[#173F35]">
+            <option value="" disabled>Select designation</option>
+            @for (item of designations; track item) { <option [value]="item">{{ item }}</option> }
+          </select>
+          @if (designation.invalid && (designation.touched || approvalForm.submitted)) {
+            <p class="mt-1 text-xs text-red-600">Designation is required.</p>
+          }
+        </div>
+        <div class="sm:col-span-2">
+          <label for="approval-salary" class="mb-1.5 block text-sm font-medium text-gray-700">Salary</label>
+          <input id="approval-salary" type="number" name="salary" [(ngModel)]="approvalDetails.salary" #salary="ngModel" required min="1" placeholder="Enter salary" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 focus:border-[#173F35]" />
+          @if (salary.invalid && (salary.touched || approvalForm.submitted)) {
+            <p class="mt-1 text-xs text-red-600">Enter a salary greater than zero.</p>
+          }
+        </div>
+        <div class="flex justify-end gap-3 sm:col-span-2">
+          <button type="button" (click)="closeDialogs()" class="rounded-lg border border-gray-300 px-4 py-2 text-sm">Cancel</button>
+          <button type="submit" [disabled]="approvalForm.invalid || isSubmitting()" class="rounded-lg bg-[#173F35] px-5 py-2 text-sm font-medium text-white disabled:opacity-50">
+            {{ isSubmitting() ? 'Approving...' : 'Approve Request' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+}

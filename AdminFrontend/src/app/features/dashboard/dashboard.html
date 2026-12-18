@@ -63,6 +63,28 @@
 
     </div>
 
+    <!-- Activation Summary Card -->
+    <div class="rounded-xl bg-white p-6 shadow-sm">
+
+      <p class="text-sm font-medium text-gray-500">
+        Pending Activation
+      </p>
+
+      @if (isLoading) {
+        <div class="mt-3 h-9 w-20 animate-pulse rounded bg-gray-200"></div>
+      }
+      @else {
+        <h2 class="mt-2 text-3xl font-bold text-[#173F35]">
+          {{ pendingActivationEmployees }}
+        </h2>
+      }
+
+      <p class="mt-2 text-sm text-gray-500">
+        {{ activatedEmployees }} activated employee accounts
+      </p>
+
+    </div>
+
   </div>
 
   <!-- Dashboard Error Message -->
@@ -137,7 +159,7 @@
   </div>
 
   <!-- Dashboard Navigation -->
-  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
 
     <!-- Employee List -->
     <a
@@ -164,6 +186,20 @@
 
       <p class="mt-2 text-gray-600">
         Add a new employee to the system.
+      </p>
+    </a>
+
+    <!-- Employee Approval Requests -->
+    <a
+      routerLink="/employee-approvals"
+      class="rounded-xl bg-white p-6 shadow-sm transition hover:shadow-md"
+    >
+      <h2 class="text-xl font-semibold text-[#173F35]">
+        Employee Approval Requests
+      </h2>
+
+      <p class="mt-2 text-gray-600">
+        Review pending self-registrations.
       </p>
     </a>
 

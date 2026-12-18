@@ -10,7 +10,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { AuthServices } from '../../core/services/auth-services';
 import { EmployeeService } from '../../core/services/employee-service';
-import { Employee } from '../../core/models/employee.model';
+import { Employee, getEmployeeActivationStatus } from '../../core/models/employee.model';
 
 @Component({
   imports: [RouterLink],
@@ -32,6 +32,8 @@ export class Dashboard implements OnInit {
   // Dashboard statistics
   totalEmployees = 0;
   totalDepartments = 0;
+  activatedEmployees = 0;
+  pendingActivationEmployees = 0;
 
   // Stores employee count for each department
   departmentStats: { name: string; count: number }[] = [];
@@ -61,6 +63,12 @@ export class Dashboard implements OnInit {
 
         // Calculate total employees
         this.totalEmployees = this.employees.length;
+        this.activatedEmployees = this.employees.filter(
+          employee => getEmployeeActivationStatus(employee) === 'Activated'
+        ).length;
+        this.pendingActivationEmployees = this.employees.filter(
+          employee => getEmployeeActivationStatus(employee) === 'Pending Activation'
+        ).length;
 
         // Get unique department names
         const uniqueDepartments = new Set(

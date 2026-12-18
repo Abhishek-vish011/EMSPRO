@@ -1,10 +1,11 @@
-
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
 
 import { AuthServices } from '../../../core/services/auth-services';
 import { NotificationService } from '../../../core/services/notification';
+import { extractApiErrorMessage } from '../../../core/utils/http-error.util';
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -22,52 +23,68 @@ export class Login {
   email: string = '';
   password: string = '';
   showPassword = false;
+  readonly isSubmitting = signal(false);
+  readonly errorMessage = signal('');
 
   // Login functionality
   onLogin(form: NgForm): void {
 
-    if (form.invalid) {
+    if (form.invalid || this.isSubmitting()) {
       return;
     }
 
+    this.errorMessage.set('');
+    this.isSubmitting.set(true);
     const loginData = {
       email: this.email.trim(),
       password: this.password,
     };
 
-    this.authService.login(loginData).subscribe({
+    this.authService.login(loginData)
+      .pipe(finalize(() => this.isSubmitting.set(false)))
+      .subscribe({
+        next: (response) => {
+          console.log('Login Successful:', response);
 
-      next: (response) => {
+          const user = response.user;
+          const role = user?.role?.toLowerCase();
+          const status = user?.status?.trim().toLowerCase();
 
-        console.log('Login Successful:', response);
+          if (role !== 'employee') {
+            this.authService.logOut();
+            const message = 'Invalid user role for the Employee portal.';
+            this.errorMessage.set(message);
+            this.notification.error(message);
+            return;
+          }
 
-        // Get logged-in user's role
-        const role = response.user.role?.toLowerCase();
+          if (user?.isApproved === false || status === 'pending' || status === 'pending approval') {
+            this.authService.logOut();
+            const message = 'Your registration request is still waiting for Admin approval.';
+            this.errorMessage.set(message);
+            this.notification.error(message);
+            return;
+          }
 
-        this.notification.success('Login successful!');
+          if (user?.isActivated === false) {
+            this.authService.logOut();
+            const message = 'Your account is pending activation. Please complete email OTP activation first.';
+            this.errorMessage.set(message);
+            this.notification.error(message);
+            return;
+          }
 
-        // Keep this application restricted to employee accounts.
-        if (role === 'employee') {
+          this.notification.success('Login successful!');
           this.router.navigate(['/dashboard']);
-        } else {
-          this.authService.logOut();
-          this.notification.error('Invalid user role for the Employee portal.');
+        },
+
+        // Login failed
+        error: (error) => {
+          console.error('Login failed:', error);
+          const message = extractApiErrorMessage(error, 'Invalid email or password.');
+          this.errorMessage.set(message);
+          this.notification.error(message);
         }
-
-      },
-
-      // Login failed
-      error: (error) => {
-
-        console.error('Login failed:', error);
-
-        const message =
-          error.error?.message || 'Invalid email or password.';
-
-        this.notification.error(message);
-
-      }
-
-    });
+      });
   }
 }
